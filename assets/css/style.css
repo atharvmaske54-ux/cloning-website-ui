@@ -1,0 +1,98 @@
+body, html {
+  margin: 0;
+  padding: 0;
+  background-color: #3b0005; /* Maroon/Dark Red */
+  font-family: 'Outfit', sans-serif;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+.hero-section {
+  height: 400vh; /* Scroll animation space */
+  position: relative;
+  background-color: #3b0005; 
+}
+
+.sticky-container {
+  position: sticky;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+canvas#robot-canvas {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+  mix-blend-mode: screen; 
+  /* Screen blend mode makes the black background of the robot images transparent, showing the maroon body background! */
+  filter: brightness(1.2) contrast(1.1);
+}
+
+.hero-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  pointer-events: none;
+  z-index: 10;
+  transition: opacity 0.3s;
+}
+
+.hero-heading {
+  font-size: 5rem;
+  line-height: 1.1;
+  margin-bottom: 0px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+.word-white {
+  color: #fffdd0;
+  text-shadow: 0 0 20px rgba(255, 253, 208, 0.5);
+}
+.word-red {
+  color: #c90016;
+  text-shadow: 0 0 30px rgba(201, 0, 22, 0.6);
+}
+
+.hero-subheading {
+  font-size: 1.2rem;
+  color: #fff;
+  letter-spacing: 5px;
+  margin-top: 10px;
+}
+
+/* Custom Cursor */
+.cursor {
+  width: 8px;
+  height: 8px;
+  background-color: #fffdd0;
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+}
+.cursor-follower {
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(255, 253, 208, 0.5);
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s ease-out;
+}
+
+.content-wrapper {
+  position: relative;
+  z-index: 20;
+  background: #050505;
+}

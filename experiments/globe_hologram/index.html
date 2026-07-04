@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>What We Do — Globe Hologram</title>
+  <meta name="description" content="Discover what we do — building digital experiences, mobile apps, devops, marketing and training for the modern world." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;600;700;900&family=Space+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a href="../index.html" target="_parent" class="back-btn" style="position: fixed; top: 30px; left: 40px; z-index: 10000; text-decoration: none; display: flex; align-items: center; gap: 8px; color: #00e5ff; font-family: 'Space Grotesk', monospace; font-size: 0.85rem; letter-spacing: 0.15em; text-transform: uppercase; background: rgba(0, 229, 255, 0.08); padding: 10px 20px; border-radius: 100px; border: 1px solid rgba(0, 229, 255, 0.3); backdrop-filter: blur(10px); transition: all 0.3s ease;" onmouseover="this.style.background='rgba(0, 229, 255, 0.2)'; this.style.transform='translateX(-3px)';" onmouseout="this.style.background='rgba(0, 229, 255, 0.08)'; this.style.transform='translateX(0)';">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 18px; height: 18px;">
+      <path d="M19 12H5M12 19l-7-7 7-7"/>
+    </svg>
+    Back to Home
+  </a>
+
+  <!-- ───────── INTRO VIDEO ───────── -->
+  <div id="video-intro" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 9999; background: #000; display: flex; align-items: center; justify-content: center; transition: opacity 1s ease;">
+    <video id="intro-vid" src="Glowing_wireframe_globe_forming_202605271720.mp4" autoplay muted playsinline style="width: 100%; height: 100%; object-fit: cover; mix-blend-mode: screen;"></video>
+  </div>
+  <!-- ── ONE fixed canvas for ALL sections (frame scrubber + orbit bg) ── -->
+  <canvas id="globe-canvas"></canvas>
+
+  <!-- ───────── HERO ───────── -->
+  <section class="hero">
+    <div class="hero-text">
+      <span class="hero-eyebrow">Our Mission</span>
+      <h1 class="hero-title">What We Do</h1>
+      <p class="hero-sub">Building tomorrow's digital future — one breakthrough at a time.</p>
+      <div class="scroll-hint">
+        <span>Scroll to explore</span>
+        <div class="scroll-arrow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 5v14M5 12l7 7 7-7"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── SCROLL FRAME ANIMATION ───────── -->
+  <section class="scroll-section" id="scroll-section">
+    <div class="sticky-container">
+
+      <!-- Vignette overlay for the scroll section -->
+      <div class="canvas-overlay"></div>
+
+      <!-- Content cards that appear as globe forms -->
+      <div class="content-cards">
+
+        <div class="card" id="card-1" data-start="0.05" data-end="0.28">
+          <div class="card-inner">
+            <div class="card-icon">
+              <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="24" cy="24" r="20" stroke="currentColor" stroke-width="2"/>
+                <path d="M24 4C24 4 16 14 16 24s8 20 8 20M24 4c0 0 8 10 8 20s-8 20-8 20M4 24h40" stroke="currentColor" stroke-width="2"/>
+                <path d="M7 14h34M7 34h34" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 2"/>
+              </svg>
+            </div>
+            <span class="card-tag">Phase 01</span>
+            <h2 class="card-title">The Spark</h2>
+            <p class="card-body">Every digital transformation begins with a single point of light — an idea igniting into something extraordinary.</p>
+          </div>
+        </div>
+
+        <div class="card" id="card-2" data-start="0.30" data-end="0.52">
+          <div class="card-inner">
+            <div class="card-icon">
+              <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M6 24 L24 6 L42 24 L24 42 Z" stroke="currentColor" stroke-width="2"/>
+                <circle cx="24" cy="24" r="8" stroke="currentColor" stroke-width="2"/>
+                <path d="M24 6v12M24 30v12M6 24h12M30 24h12" stroke="currentColor" stroke-width="1.5"/>
+              </svg>
+            </div>
+            <span class="card-tag">Phase 02</span>
+            <h2 class="card-title">Building Connections</h2>
+            <p class="card-body">Orbits take shape — we architect systems that connect ideas, people, and platforms into a coherent digital ecosystem.</p>
+          </div>
+        </div>
+
+        <div class="card" id="card-3" data-start="0.55" data-end="0.77">
+          <div class="card-inner">
+            <div class="card-icon">
+              <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="8" y="8" width="14" height="14" rx="2" stroke="currentColor" stroke-width="2"/>
+                <rect x="26" y="8" width="14" height="14" rx="2" stroke="currentColor" stroke-width="2"/>
+                <rect x="8" y="26" width="14" height="14" rx="2" stroke="currentColor" stroke-width="2"/>
+                <rect x="26" y="26" width="14" height="14" rx="2" stroke="currentColor" stroke-width="2"/>
+                <path d="M22 15h4M33 22v4M15 22v4M22 33h4" stroke="currentColor" stroke-width="1.5"/>
+              </svg>
+            </div>
+            <span class="card-tag">Phase 03</span>
+            <h2 class="card-title">The Globe Forms</h2>
+            <p class="card-body">A full digital presence emerges — interconnected, structured, and ready to reach every corner of the world.</p>
+          </div>
+        </div>
+
+        <div class="card" id="card-4" data-start="0.80" data-end="1.0">
+          <div class="card-inner">
+            <div class="card-icon">
+              <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M24 4L44 36H4L24 4Z" stroke="currentColor" stroke-width="2"/>
+                <circle cx="24" cy="30" r="4" fill="currentColor" fill-opacity="0.3" stroke="currentColor" stroke-width="2"/>
+                <path d="M24 18v8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <span class="card-tag">Phase 04</span>
+            <h2 class="card-title">Full Orbit Achieved</h2>
+            <p class="card-body">The globe rotates. Six pillars of our service now orbit around your business — powering everything you need.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Progress bar -->
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-track">
+          <div class="progress-bar-fill" id="progress-fill"></div>
+        </div>
+        <div class="progress-labels">
+          <span>Spark</span>
+          <span>Connect</span>
+          <span>Form</span>
+          <span>Orbit</span>
+        </div>
+      </div>
+
+      <div class="frame-counter" id="frame-counter">FRAME 001 / 240</div>
+    </div>
+  </section>
+
+  <!-- ───────── ORBIT SECTION ───────── -->
+  <!-- No video here — the same fixed canvas continues to render the globe -->
+  <section class="orbit-scroll-section" id="orbit-scroll-section">
+    <div class="orbit-sticky" id="orbit-sticky">
+
+      <!-- Vignette overlay for the orbit section -->
+      <div class="orbit-vignette"></div>
+
+      <!-- Section title -->
+      <div class="orbit-header">
+        <span class="orbit-eyebrow">Our Services</span>
+        <h2 class="orbit-title">Six Pillars of Excellence</h2>
+        <p class="orbit-subtitle">Hover any service — rotation pauses, details reveal</p>
+      </div>
+
+      <!-- 3D Orbital Stage — items injected by JS -->
+      <div class="orbit-stage" id="orbit-stage">
+        <canvas class="orbit-ring-cvs" id="orbit-ring-cvs"></canvas>
+      </div>
+
+      <!-- Scroll / interact hint -->
+      <div class="orbit-hint">
+        <div class="orbit-hint-pulse"></div>
+        <span>Scroll to rotate &nbsp;·&nbsp; Hover to reveal</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ───────── OUTRO ───────── -->
+  <section class="outro">
+    <div class="outro-inner">
+      <div class="outro-glow"></div>
+      <span class="outro-eyebrow">Ready to Begin?</span>
+      <h2 class="outro-title">Let's build your digital future</h2>
+      <p class="outro-body">From stunning websites to intelligent pipelines — we bring every piece together so you don't have to.</p>
+      <div class="outro-actions">
+        <button class="btn-primary" id="btn-cta">Get Started</button>
+        <a href="#orbit-scroll-section" class="btn-ghost" id="btn-learn">Explore Services</a>
+      </div>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>

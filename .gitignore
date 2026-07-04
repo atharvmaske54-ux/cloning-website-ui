@@ -1,0 +1,22 @@
+# Node modules
+node_modules/
+
+# Environment Variables
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Build output
+dist/
+build/
+
+# System Files
+.DS_Store
+Thumbs.db
+
+# Large media files and archives
+*.mp4
+*.zip
+raw_media/
